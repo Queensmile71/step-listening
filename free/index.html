@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP Listening Starter</title>
+<meta name="claude:search" content="A free mini listening workbook for the STEP English test with 20 short recorded conversations and 25 multiple-choice questions. Learners press play, listen, answer and see instant feedback with Arabic explanations, a score and a level message. Navy and lavender cover with a student wearing headphones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: warm, coaching — QueenSmile STEP listening workbook
+   IDEA: a listening lab booklet: each conversation is a track you play, then answer
+   PICTURE: STEP Course logo in a white halo with the headphones student
+   COLOUR/TYPE: navy ground, pink accent, gold rule; Montserrat + Cairo
+   LAYOUT: cover band, sticky mode bar with score, track cards in one column */
+:root{color-scheme:light dark;--bg:light-dark(#F3F0FB,#10143A);--paper:light-dark(#FFFFFF,#1A1F4D);--ink:light-dark(#1D2150,#EEF0FA);--soft:light-dark(#545A7E,#BFC5E2);--navy:#1D2150;--pink:#6F5BC0;--pinkbg:light-dark(#ECE7FA,#2D2860);--gold:#F2B43F;--line:light-dark(#E2DCF3,#30366B);--ok:light-dark(#1E7A4C,#6FD39C);--okbg:light-dark(#E3F5EA,#173A2A);--bad:light-dark(#B3261E,#FF8A80);--badbg:light-dark(#FBE7E5,#46211F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,'Cairo',Tahoma,sans-serif;overflow-x:clip}
+.ar{direction:rtl;text-align:right;display:block;font-family:'Cairo',Tahoma,sans-serif}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cover{background:var(--navy);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;border-bottom:8px solid var(--gold)}
+.kicker{color:#C9BCF2;font-weight:700;letter-spacing:.3em;font-size:13px;margin:0}
+.cover h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin:10px 0 6px}
+.cover .ar{text-align:left;color:#C9BCF2;font-size:clamp(20px,2.6vw,28px);font-weight:700}
+.cover p{color:#D9DDF0}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;border-radius:999px;padding:8px 18px;font-size:14px}
+.art{position:relative;display:grid;grid-template-columns:1.4fr 1fr;align-items:end}
+.halo{position:relative;display:grid;place-items:center;aspect-ratio:1.3}
+.halo:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.7) 45%,rgba(247,184,210,.3) 75%,transparent)}
+.halo img{position:relative;width:80%}
+.art>img{width:100%;max-height:260px;object-fit:contain}
+.by{font-weight:800;letter-spacing:.06em;margin-top:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:40px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--navy);color:#fff}
+.sc{margin-inline-start:auto;font-weight:800}
+.sc b{color:var(--pink)}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h2.sec{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:22px;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #C9BCF2}
+h2.sec .ar{color:var(--pink);font-size:19px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tips div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tips b{color:var(--pink);font-size:18px}
+.traps{background:light-dark(#FFF6D6,#3A3216);border:1px solid var(--gold);border-radius:16px;padding:14px 18px;margin:12px 0;display:flex;gap:14px;align-items:center}
+.traps img{height:110px;flex:none}
+.trk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:14px 0}
+.th{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.no{background:var(--navy);color:#fff;border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
+.tag{font-size:13px;color:var(--soft);font-weight:600}
+.acc{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--soft)}
+.play{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800}
+.play[disabled]{background:var(--line);color:var(--soft);cursor:not-allowed}
+.play svg{width:18px;height:18px}
+.play.on{background:var(--navy)}
+.script{display:none;margin:12px 0 0;background:light-dark(#EEF0FA,#1F2A55);border-radius:14px;padding:12px 16px}
+.script.show{display:block}
+.script p{margin:4px 0}
+.script b{color:var(--pink)}
+.q{margin-top:14px}
+.stem{font-weight:700;margin-bottom:8px}
+.qt{font-size:12px;font-weight:700;color:var(--pink);margin-inline-start:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{text-align:start;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;min-height:46px}
+.opt:hover{border-color:var(--pink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.x{border-color:var(--bad);background:var(--badbg)}
+.fb{display:none;margin-top:8px;font-weight:600}.fb.show{display:block}
+.fb .ar{font-weight:600}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:44px}
+.result{background:var(--navy);color:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;margin-top:24px}
+.result img{height:130px;flex:none}
+.result .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1}
+.rows{display:grid;gap:6px;margin-top:10px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.row .m{height:10px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--pink)}
+.row span:last-child{text-align:right}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.cover{grid-template-columns:1fr}.art{order:-1}.tips,.opts{grid-template-columns:1fr}.traps img,.result img{height:80px}.row{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:no-preference){.play.on svg{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.4}}}
+.cta{margin-top:28px;background:var(--navy);color:#fff;border-radius:24px;padding:22px 24px;display:flex;gap:20px;align-items:center;border-bottom:6px solid var(--gold)}.cta img{width:170px;flex:none}.cta h2{font-size:clamp(22px,3vw,30px);margin:6px 0}.cta ul{padding-inline-start:20px;color:#D9DDF0}.buy{display:inline-flex;align-items:center;min-height:48px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 24px;margin-top:6px}@media(max-width:700px){.cta{flex-direction:column;text-align:start}.cta img{width:130px}}
+</style>
+</head>
+<body>
+<header class="cover">
+<div>
+<p class="kicker">QUEENSMILE · STEP COURSE · LISTENING COLLECTION</p>
+<span class="pill" style="margin-top:10px">FREE MINI BOOK</span>
+<h1>STEP Listening Starter</h1>
+<span class="ar" dir="rtl">كتاب الاستماع المصغّر المجاني — 20 محادثة قصيرة و25 سؤالًا</span>
+<p>Press play, listen, and choose the answer — just like the STEP Listening section. American, British and Australian voices.</p>
+<p class="by">BY ABEER ASIRI</p>
+</div>
+<div class="art"><div class="halo"><img src="img/steplogo.png" alt="خطوتي نحو STEP Course logo"></div><img src="img/covergirl.png" alt="Student listening with headphones"></div>
+</header>
+<div class="bar">
+<div class="seg" role="group" aria-label="Mode"><button id="mPrac" class="on">Practice</button><button id="mTest">Test mode</button></div>
+<div class="seg" role="group" aria-label="Speed"><button data-r=".85">Slow</button><button data-r="1" class="on">Normal</button></div>
+<span class="sc">Score: <b id="sc">0</b> / 25</span>
+</div>
+<main>
+<h2 class="sec"><span>How to use this part</span><span class="ar" dir="rtl">طريقة الاستخدام</span></h2>
+<p class="ar" dir="rtl">اضغطي «Play» لتسمعي المحادثة، ثم اختاري الإجابة. في <b>Practice</b> يمكنكِ الإعادة وإبطاء الصوت. في <b>Test mode</b> تسمعين المحادثة مرة واحدة فقط كما في الاختبار الحقيقي. يظهر النص المكتوب بعد أن تجيبي.</p>
+<div class="tips">
+<div><b>Before</b><span class="ar" dir="rtl">اقرئي السؤال والخيارات قبل الاستماع، وتوقّعي ما ستسمعينه.</span></div>
+<div><b>During</b><span class="ar" dir="rtl">ركّزي على الفكرة، وانتبهي للأرقام والأوقات والأماكن.</span></div>
+<div><b>After</b><span class="ar" dir="rtl">أجيبي فورًا وانتقلي. لا تعلقي في سؤال واحد.</span></div>
+</div>
+<div class="traps"><img src="img/girl2.png" alt="Student listening on a tablet"><div><b>Watch for the traps | انتبهي للمصائد</b><span class="ar" dir="rtl">المتحدث يغيّر رأيه (actually, make it…)، والإجابة تأتي بعد but أو however، والخيار الذي يكرر كلمة سمعتِها حرفيًا قد يكون خاطئًا.</span></div></div>
+<h2 class="sec"><span>Short conversations</span><span class="ar" dir="rtl">المحادثات القصيرة</span></h2>
+<p class="note" id="novoice" hidden>The audio could not play here. Check your internet connection, or open the script after answering.</p>
+<div id="list"></div>
+<div class="result" id="res"><img src="img/trophy.png" alt="Student holding a trophy"><div style="flex:1"><div class="big" id="big">0 / 25</div><p id="msg" style="margin:6px 0"></p><span class="ar" dir="rtl" id="msgar" style="text-align:left;color:#C9BCF2"></span><div class="rows" id="rows"></div></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="reset">Start again</button></div>
+<section class="cta"><img src="img/covergirl.png" alt=""><div><p class="kicker" style="color:var(--gold)">READY FOR MORE?</p><h2>STEP Listening Practice — the full book</h2><span class="ar" dir="rtl" style="text-align:left">الكتاب الكامل: 100 سؤال و47 تسجيلًا صوتيًا بأصوات احترافية</span><ul><li>Short conversations, longer conversations, talks and a full practice test</li><li>A narrator reads every question, just like the real test</li><li>Transcripts, answer key and explanations</li></ul><a class="buy" href="https://salla.sa/queensmile-academy/?product_id=1959769524">Get the full book · 59 SAR</a><p class="note" style="color:#C9BCF2">QueenSmile Academy on Salla</p></div></section>
+<p class="note">Professional recordings in American, British and Australian accents. All conversations and questions are original QueenSmile material. This is an independent practice resource, not affiliated with or endorsed by ETEC.</p>
+</main>
+<script>
+{
+const T=[{"t": "At the library", "a": "GB", "l": [["W", "Hi, I’d like to borrow these two books, but the machine says my library card has expired."], ["M", "Ah, cards expire every year. I can renew it for you now, but I’ll need to see some photo ID."], ["W", "Will my student card do? I left my passport at home."], ["M", "That’s fine, as long as it has your photo on it."]], "q": [["What does the man need to renew the card?", ["her passport only", "a photo ID", "a renewal fee", "her phone number"], 1, "Detail", "Any ID with her photo is fine, so her student card works.", "أي إثبات عليه صورتها، فبطاقة الطالبة تكفي."]]}, {"t": "At a café", "a": "US", "l": [["M", "Hi, can I get a large coffee, please?"], ["W", "Sure. Hot or iced?"], ["M", "Iced. Oh, and actually, make it a medium. I’ve already had two coffees today."], ["W", "One medium iced coffee, coming right up."]], "q": [["What size coffee does the man order in the end?", ["small", "medium", "large", "extra large"], 1, "Detail", "He changes his mind after “actually”.", "غيّر رأيه بعد كلمة actually."]]}, {"t": "Weekend plans", "a": "AU", "l": [["W", "Are we still going to the beach on Saturday?"], ["M", "I checked the forecast this morning. Heavy rain all weekend, I’m afraid."], ["W", "Oh no. What should we do instead?"], ["M", "How about the science museum? There’s a new space exhibit, and it’s indoors."], ["W", "Perfect. I’ll book the tickets online tonight."]], "q": [["Why do they change their plan?", ["The museum is free.", "Heavy rain is expected.", "The beach is closed.", "The woman is sick."], 1, "Reason", "The forecast says heavy rain all weekend.", "التوقعات أمطار غزيرة طوال نهاية الأسبوع."], ["What will the woman do tonight?", ["go to the beach", "check the forecast", "book tickets online", "visit the museum"], 2, "Next action", "“I’ll book the tickets online tonight.”", "ستحجز التذاكر عبر الإنترنت الليلة."]]}, {"t": "Booking an appointment", "a": "GB", "l": [["M", "Good morning. I’d like to book an appointment with Dr. Hassan, please."], ["W", "I’m sorry, she’s fully booked on Monday and Tuesday. The earliest I can offer is Wednesday at ten, or Thursday at two."], ["M", "Wednesday is better. I have a class on Thursday afternoon."], ["W", "Wednesday at ten, then. Please arrive ten minutes early."]], "q": [["When is the man’s appointment?", ["Monday at ten", "Tuesday at two", "Wednesday at ten", "Thursday at two"], 2, "Detail", "He has a class on Thursday, so he chooses Wednesday at ten.", "عنده محاضرة الخميس، فاختار الأربعاء العاشرة."]]}, {"t": "A lost phone", "a": "US", "l": [["W", "Have you seen my phone? I was sure I left it on the kitchen table."], ["M", "It’s not there. I saw it charging next to the sofa this morning."], ["W", "Oh, right! I plugged it in before breakfast. Thanks!"]], "q": [["Where is the woman’s phone?", ["on the kitchen table", "next to the sofa", "in her bag", "in the car"], 1, "Detail", "The kitchen table is only where she thought it was.", "طاولة المطبخ مصيدة؛ الهاتف بجانب الأريكة."]]}, {"t": "After the test", "a": "AU", "l": [["M", "So, how did you do on the chemistry test?"], ["W", "Much better than last time! I got eighty-five."], ["M", "Wow! Did you stay up all night studying?"], ["W", "No, that’s the secret. I studied for half an hour every day instead."]], "q": [["What was the woman’s score?", ["sixty-five", "seventy-five", "eighty-five", "ninety-five"], 2, "Detail", "“I got eighty-five.”", "حصلت على خمسة وثمانين."], ["Why did the woman do well?", ["The test was easy.", "She studied every day.", "She studied all night.", "A friend helped her."], 1, "Reason", "She studied for half an hour every day.", "ذاكرت نصف ساعة كل يوم."]]}, {"t": "Returning a jacket", "a": "GB", "l": [["W", "Excuse me, I’d like to return this jacket. It’s too small."], ["M", "Do you have the receipt?"], ["W", "Yes, here it is."], ["M", "Great. Would you like a refund, or would you prefer a larger size?"], ["W", "A larger size, please, if you have one in blue."]], "q": [["What does the woman want?", ["a refund", "a larger size", "a different color", "store credit"], 1, "Detail", "She chooses a larger size in the same color, blue.", "اختارت مقاسًا أكبر باللون الأزرق."]]}, {"t": "At the airport", "a": "US", "l": [["M", "Excuse me, is this the gate for the flight to Jeddah?"], ["W", "It was, but the flight has moved to gate fourteen. That’s at the other end of the terminal."], ["M", "Oh no. How much time do I have?"], ["W", "Boarding starts in ten minutes, so you’d better hurry."]], "q": [["Which gate should the man go to?", ["gate 4", "gate 10", "gate 14", "gate 40"], 2, "Detail", "The flight moved to gate fourteen.", "الرحلة انتقلت إلى البوابة 14."], ["What does the woman suggest?", ["waiting for an announcement", "hurrying to the gate", "changing his flight", "asking at the desk"], 1, "Suggestion", "“You’d better hurry.”", "نصحته بالإسراع."]]}, {"t": "A group project", "a": "AU", "l": [["W", "Can you finish the slides for our presentation tonight?"], ["M", "I’d love to, but I have football practice until eight. Could I send them to you tomorrow morning?"], ["W", "OK, but no later than nine. The presentation is at eleven."]], "q": [["When will the man probably send the slides?", ["tonight after practice", "tomorrow before nine", "tomorrow at eleven", "tomorrow afternoon"], 1, "Inference", "She agrees to tomorrow morning, no later than nine.", "وافقت على صباح الغد قبل التاسعة."]]}, {"t": "Ordering food", "a": "GB", "l": [["M", "Are you ready to order?"], ["W", "Yes, I’ll have the grilled fish, please, but without the rice."], ["M", "Would you like fries instead?"], ["W", "No, thanks. Could I have extra salad?"]], "q": [["What will the woman have with her fish?", ["rice", "fries", "extra salad", "soup"], 2, "Detail", "She says no to rice and fries and asks for extra salad.", "رفضت الأرز والبطاطس وطلبت سلطة إضافية."]]}, {"t": "Late again", "a": "US", "l": [["W", "You’re late again! The meeting started twenty minutes ago."], ["M", "I know, I’m really sorry. I left home early, but the bus broke down halfway, so I had to walk the rest of the way."]], "q": [["Why was the man late?", ["He overslept.", "He left home late.", "The bus broke down.", "There was heavy traffic."], 2, "Reason", "He left early, but the bus broke down.", "خرج مبكرًا لكن الحافلة تعطّلت."]]}, {"t": "At the gym", "a": "US", "l": [["M", "I’ve been coming to the gym every day for a month, but I’m not seeing any results."], ["W", "Every day? Maybe that’s the problem. Your muscles need time to recover. Try resting two days a week and getting more sleep."]], "q": [["What does the woman suggest?", ["coming every day", "resting more", "changing gyms", "eating less"], 1, "Suggestion", "Rest two days a week and sleep more.", "الراحة يومين في الأسبوع والنوم أكثر."]]}, {"t": "A call to the bank", "a": "GB", "l": [["W", "Hello, I’m calling because my card was charged twice for the same purchase."], ["M", "I’m sorry about that. Can you tell me the amount?"], ["W", "Yes, it was two hundred and fifty riyals, from an online bookshop."], ["M", "I can see it. I’ll cancel the second payment, and the money should be back in your account within three days."]], "q": [["Why is the woman calling?", ["to open an account", "to report a double charge", "to order a new card", "to buy a book"], 1, "Purpose", "Her card was charged twice.", "خُصم المبلغ من بطاقتها مرتين."], ["When should the money be back in her account?", ["today", "within three days", "in two weeks", "next month"], 1, "Detail", "“Within three days.”", "خلال ثلاثة أيام."]]}, {"t": "Beach clean-up", "a": "AU", "l": [["M", "Are you joining the beach clean-up on Friday?"], ["W", "I’d love to, but I can’t this Friday. It’s my grandmother’s birthday dinner. Is there another one soon?"], ["M", "Yes, there’s one next month."], ["W", "Then count me in for that one."]], "q": [["What can we infer about the woman?", ["She is not interested.", "She will help next month.", "She doesn’t like the beach.", "She is organizing the event."], 1, "Inference", "“Count me in” means she will join the next one.", "عبارة count me in تعني أنها ستشارك في المرة القادمة."]]}, {"t": "A new apartment", "a": "US", "l": [["W", "How’s your new apartment?"], ["M", "It’s great. It’s close to work, and the neighborhood is really quiet. The only problem is that it’s a bit small. I don’t have room for all my books."]], "q": [["What does the man complain about?", ["the noise", "the distance", "the size", "the price"], 2, "Detail", "“It’s a bit small.”", "الشقة صغيرة قليلًا."]]}, {"t": "A schedule change", "a": "GB", "l": [["M", "Is the English class still at nine tomorrow?"], ["W", "No, Ms. Sara moved it to eleven because of the school assembly."], ["M", "Is it in the same room?"], ["W", "Yes, Room 12, as usual."]], "q": [["Why was the class moved?", ["The teacher is sick.", "There is a school assembly.", "There is an exam.", "The room is busy."], 1, "Reason", "Because of the school assembly.", "بسبب الطابور الصباحي."]]}, {"t": "At the bakery", "a": "AU", "l": [["W", "Hi, I’d like to order a cake for Thursday."], ["M", "Of course. What flavor would you like?"], ["W", "Chocolate, please, with “Happy Birthday, Sara” on top."], ["M", "Perfect. It’ll be ready by four p.m. on Thursday."]], "q": [["What is the cake for?", ["a wedding", "a graduation", "a birthday", "a school party"], 2, "Detail", "“Happy Birthday, Sara.”", "العبارة على الكعكة: عيد ميلاد سعيد."], ["When will the cake be ready?", ["2 p.m.", "4 p.m.", "6 p.m.", "Thursday morning"], 1, "Detail", "Ready by four p.m.", "جاهزة الساعة الرابعة عصرًا."]]}, {"t": "A museum tour", "a": "US", "l": [["M", "How long is the guided tour?"], ["W", "About an hour and a half. Tours start every thirty minutes."], ["M", "And when’s the next one?"], ["W", "You just missed one. The next one begins at two thirty."]], "q": [["When does the next tour start?", ["2:00", "2:30", "3:00", "3:30"], 1, "Detail", "“The next one begins at two thirty.”", "الجولة القادمة الساعة 2:30."]]}, {"t": "The science fair", "a": "AU", "l": [["W", "Your solar oven looks amazing! How long did it take to build?"], ["M", "About three weeks. The hardest part was finding the right mirrors. But now it can boil water in under twenty minutes."]], "q": [["How long did it take to build the oven?", ["three days", "three weeks", "twenty minutes", "two weeks"], 1, "Detail", "Twenty minutes is how fast it boils water.", "عشرون دقيقة مصيدة؛ البناء استغرق ثلاثة أسابيع."]]}, {"t": "Big news", "a": "GB", "l": [["M", "Did you hear that the school trip to the museum has been canceled?"], ["W", "Really? I’ve been looking forward to it for months!"], ["M", "Don’t worry. They might reschedule it for the spring."]], "q": [["How does the woman feel?", ["excited", "disappointed", "relieved", "bored"], 1, "Attitude", "She was looking forward to it for months.", "كانت تنتظر الرحلة منذ أشهر فشعرت بخيبة أمل."]]}];
+const ACC={US:'American',GB:'British',AU:'Australian'};
+const LANG={US:'en-US',GB:'en-GB',AU:'en-AU'};
+const L='abcd';
+let st={};try{st=JSON.parse(localStorage.getItem('qs-listen-free')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('qs-listen-free',JSON.stringify(st))}catch(e){}};
+st.ans=st.ans||{};st.plays=st.plays||{};
+let mode=st.mode||'p',rate=1,voices=[];
+const SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const list=document.getElementById('list');
+let n=0;
+list.innerHTML=T.map((c,i)=>`<article class="trk" id="t${i}"><div class="th"><span class="no">${String(i+1).padStart(2,'0')}</span><div><div style="font-weight:800">${c.t}</div><span class="acc">${ACC[c.a]} accent</span></div><button class="play" data-i="${i}">${SVG}<span>Play</span></button></div><div class="script" id="s${i}">${c.l.map(x=>`<p><b>${x[0]==='M'?'Man':'Woman'}:</b> ${x[1]}</p>`).join('')}</div>${c.q.map((q,k)=>{n++;return `<div class="q" data-k="${i}-${k}"><div class="stem">${n}. ${q[0]}<span class="qt">${q[3]}</span></div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${L[j]}) ${o}</button>`).join('')}</div><div class="fb"></div></div>`}).join('')}</article>`).join('');
+const show=(el,j)=>{const [i,k]=el.dataset.k.split('-').map(Number);const q=T[i].q[k];el.querySelectorAll('.opt').forEach((b,x)=>{b.classList.toggle('ok',x===q[2]);b.classList.toggle('x',x===j&&j!==q[2])});const f=el.querySelector('.fb');f.innerHTML=(j===q[2]?'<span style="color:var(--ok)">Correct!</span> ':'<span style="color:var(--bad)">Not quite.</span> ')+q[4]+`<span class="ar" dir="rtl">${q[5]}</span>`;f.classList.add('show');if(T[i].q.every((_,kk)=>st.ans[i+'-'+kk]!=null))document.getElementById('s'+i).classList.add('show')};
+list.querySelectorAll('.q').forEach(el=>{el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.ans[el.dataset.k]!=null)return;st.ans[el.dataset.k]=+b.dataset.j;save();show(el,+b.dataset.j);score()});if(st.ans[el.dataset.k]!=null)show(el,st.ans[el.dataset.k])});
+const can=true;const au=new Audio();au.preload='none';let cur=null;
+function lock(){list.querySelectorAll('.play').forEach(b=>{const i=b.dataset.i;b.disabled=mode==='t'&&st.plays[i]>0&&!b.classList.contains('on');b.querySelector('span').textContent=b.disabled?'Played':'Play'})}
+const stopUI=()=>{list.querySelectorAll('.play.on').forEach(x=>x.classList.remove('on'));lock()};
+au.onended=()=>{cur=null;stopUI()};
+au.onerror=()=>{cur=null;stopUI();document.getElementById('novoice').hidden=false};
+list.querySelectorAll('.play').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+if(cur===i&&!au.paused){au.pause();au.currentTime=0;cur=null;stopUI();return}
+if(mode==='t'&&st.plays[i]>0)return;
+au.pause();stopUI();cur=i;au.src='audio/free'+String(i+1).padStart(2,'0')+'.mp3';
+try{au.preservesPitch=true}catch(e){}au.playbackRate=rate;
+b.classList.add('on');b.querySelector('span').textContent='Playing…';b.disabled=false;
+const p=au.play();if(p&&p.catch)p.catch(()=>{cur=null;stopUI();document.getElementById('novoice').hidden=false});
+st.plays[i]=(st.plays[i]||0)+1;save()});
+const mP=document.getElementById('mPrac'),mT=document.getElementById('mTest');
+const setMode=m=>{mode=m;st.mode=m;save();mP.classList.toggle('on',m==='p');mT.classList.toggle('on',m==='t');lock()};
+mP.onclick=()=>setMode('p');mT.onclick=()=>setMode('t');setMode(mode);
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;try{au.playbackRate=rate}catch(e){}document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b))});
+function score(){let s=0,by={};T.forEach((c,i)=>c.q.forEach((q,k)=>{const t=q[3];by[t]=by[t]||[0,0];by[t][1]++;if(st.ans[i+'-'+k]===q[2]){s++;by[t][0]++}}));document.getElementById('sc').textContent=s;document.getElementById('big').textContent=s+' / 25';
+const done=Object.keys(st.ans).length;const lv=done<25?['Answer all 25 questions to see your level.','أجيبي عن الأسئلة كلها لتعرفي مستواكِ.']:s>=22?['Excellent listening! Move on to Part 2.','ممتازة! انتقلي إلى الجزء الثاني.']:s>=16?['Good work. Replay the ones you missed in Practice mode.','جيدة. أعيدي الاستماع للأسئلة التي أخطأتِ فيها.']:['Keep going: listen daily for 15 minutes and try again.','استمري: استمعي 15 دقيقة يوميًا ثم أعيدي المحاولة.'];
+document.getElementById('msg').textContent=lv[0];document.getElementById('msgar').textContent=lv[1];
+document.getElementById('rows').innerHTML=Object.entries(by).map(([t,[a,b]])=>`<div class="row"><span>${t}</span><span class="m"><i style="width:${Math.round(100*a/b)}%"></i></span><span>${a}/${b}</span></div>`).join('')}
+score();
+document.getElementById('reset').onclick=()=>{au.pause();cur=null;st.ans={};st.plays={};save();list.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','x'));list.querySelectorAll('.fb,.script').forEach(x=>x.classList.remove('show'));lock();score();scrollTo({top:0,behavior:'smooth'})};
+}
+</script>
+</body>
+</html>
